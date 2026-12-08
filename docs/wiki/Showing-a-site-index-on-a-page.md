@@ -1,5 +1,3 @@
-Written against v1.1.0.4.
-
 By the end of this page you will have a published page that lists the sites of your network, each title linking to its site, with each site's tagline under it.
 
 It assumes the plugin is installed and network-activated on a multisite network (see [Installation (README)](https://github.com/UAMS-Web/UAMSWP-multisite-site-index#installation)), and that you can edit pages on one of its sites.
