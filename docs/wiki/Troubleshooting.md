@@ -1,5 +1,3 @@
-Written against v1.1.0.4.
-
 - [The shortcode prints nothing](#the-shortcode-prints-nothing)
 - [The Site Index widget is not offered](#the-site-index-widget-is-not-offered)
 - [Some sites are missing from the list](#some-sites-are-missing-from-the-list)
