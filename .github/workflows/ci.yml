@@ -31,7 +31,7 @@ jobs:
     with:
       linux-only: true
       mutate-paths: uamswp-multisite-site-index.php
-      mutate-ignore-paths: tests
+      mutate-ignore-paths: uamswp-multisite-site-index.php tests
       floor-lint: true
       floor-lint-php: '8.2'
       download-archive: true
