@@ -57,22 +57,22 @@ function uams_multisite_site_index_do_shortcode($atts): string
 }
 
 /**
- * Read a saved setting as a string, or `$default` when it holds something that is not a scalar.
+ * Read a saved setting as a string, or an empty string when it holds something that is not a scalar.
  */
-function uams_multisite_site_index_string(mixed $value, string $default = ''): string
+function uams_multisite_site_index_string(mixed $value): string
 {
     // This file does not declare strict types, so the `: string` return type already converts a scalar the way
     // `(string)` does, and no input tells the two apart. PHPStan still needs the cast to see a string.
     // @pest-mutate-ignore: RemoveStringCast
-    return is_scalar($value) ? (string) $value : $default;
+    return is_scalar($value) ? (string) $value : '';
 }
 
 /**
- * Read a saved setting as an integer, or `$default` when it holds something that is not a scalar.
+ * Read a saved setting as an integer, or zero when it holds something that is not a scalar.
  */
-function uams_multisite_site_index_int(mixed $value, int $default = 0): int
+function uams_multisite_site_index_int(mixed $value): int
 {
-    return is_scalar($value) ? (int) $value : $default;
+    return is_scalar($value) ? (int) $value : 0;
 }
 
 // Register 'Multisite Site Index' widget.
@@ -248,8 +248,23 @@ class UAMS_Multisite_Site_Index_Widget extends WP_Widget
  * @param  string  $order  `ASC` or `DESC`.
  * @param  string  $orderby  `id`, `name` or `last_updated`.
  */
-function uams_multisite_site_index_get_markup($excluded = '', $recent = 0, $number = 100, $description = true, $order = 'ASC', $orderby = 'id'): string
-{
+function uams_multisite_site_index_get_markup(
+    // Any string with no number in it excludes the same nothing as '': explode() and absint() turn each into [0].
+    // @pest-mutate-ignore: EmptyStringToNotEmpty
+    $excluded = '',
+    // $recent is never read, so no default can change the output.
+    // @pest-mutate-ignore: IncrementInteger, DecrementInteger
+    $recent = 0,
+    // The tests that call this function with no arguments pin 100 and fail when it moves either way, but
+    // cannot kill these mutants because the coverage driver never counts a parameter default as run, so Pest skips them.
+    // @pest-mutate-ignore: IncrementInteger, DecrementInteger
+    $number = 100,
+    // Same reason as $number: the no-argument tests expect the tagline.
+    // @pest-mutate-ignore: TrueToFalse
+    $description = true,
+    $order = 'ASC',
+    $orderby = 'id'
+): string {
     if (! is_multisite()) {
         return '';
     }
