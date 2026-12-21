@@ -34,7 +34,8 @@
         "test:refactor": "rector --dry-run",
         "test:refactor:sweep": "rector --dry-run --clear-cache --config=rector-sweep.php",
         "pint": "pint",
-        "test:pint": "pint --test"
+        "test:pint": "pint --test",
+        "test:mutation-instrument": "php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php --source=uamswp-multisite-site-index.php"
     },
     "scripts-descriptions": {
         "test": "Run the test suite.",
@@ -45,6 +46,7 @@
         "test:refactor": "Preview the gating Rector profile.",
         "test:refactor:sweep": "Preview the sweep Rector profile.",
         "pint": "Format with Pint.",
-        "test:pint": "Check formatting with Pint."
+        "test:pint": "Check formatting with Pint.",
+        "test:mutation-instrument": "Check that a mutant child launches and reaches test discovery, copying the plugin file so the default-invocation probe runs."
     }
 }
