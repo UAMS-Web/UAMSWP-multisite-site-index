@@ -1,5 +1,3 @@
-Written against v1.1.0.4.
-
 The **Site Index** widget prints the same list as the `[site-index]` shortcode, under an optional title. It is registered only on a multisite network.
 
 ## Settings

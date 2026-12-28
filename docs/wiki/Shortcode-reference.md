@@ -1,5 +1,3 @@
-Written against v1.1.0.4.
-
 `[site-index]` prints a list of the sites of the multisite network. On a WordPress install that is not a multisite network it prints nothing.
 
 ```text

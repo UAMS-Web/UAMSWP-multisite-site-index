@@ -1,5 +1,3 @@
-Written against v1.1.0.4.
-
 Use the Site Index widget to show the list of the network's sites in a sidebar, a footer, or any other widget area of a site's theme.
 
 1. On the site whose theme should show the list, go to *Appearance*, *Widgets*. The widget is registered only on a multisite network; on a single site it is not offered.
