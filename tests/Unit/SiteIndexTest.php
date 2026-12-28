@@ -7,7 +7,7 @@
  * - The file-scope `add_shortcode()` and `add_action()` calls run once per process, in the first
  *   test's `beforeEach`. The first test below asserts what the loader recorded, so it must stay
  *   first: a mutant on those two lines is only covered by that test.
- * - Six mutants are equivalent and annotated in the plugin file with `@pest-mutate-ignore`, each
+ * - Nine mutants are equivalent and annotated in the plugin file with `@pest-mutate-ignore`, each
  *   with its reason beside it:
  *   - `UnwrapTrim` on `absint(trim($id))`: absint() is abs(intval()), and intval() ignores
  *     surrounding whitespace, so no input can tell `absint(' 3 ')` from `absint('3')`. The unit
@@ -19,6 +19,13 @@
  *     the shortcode attributes and widget settings that reach them are always strings.
  *   - `RemoveStringCast` on `uams_multisite_site_index_string()`: the file does not declare strict
  *     types, so the `: string` return type converts a scalar exactly as `(string)` does.
+ *   - `EmptyStringToNotEmpty` on the `$excluded = ''` default of the markup function: any string
+ *     with no number in it becomes `[0]` after explode() and absint(), the same as `''`.
+ *   - `IncrementInteger` and `DecrementInteger` on the `$recent = 0` default: `$recent` is never read.
+ * - Three more mutants, on the `$number = 100` and `$description = true` defaults of the markup
+ *   function, are pinned by the tests that call it with no arguments but are annotated as well:
+ *   the coverage driver never counts a parameter default as run, so Pest reports them uncovered
+ *   and never runs them. Moving either default by hand fails those tests.
  *
  * @see uamswp-multisite-site-index.php
  */

@@ -27,9 +27,11 @@ permissions:
 
 jobs:
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate-paths: uamswp-multisite-site-index.php
       mutate-ignore-paths: uamswp-multisite-site-index.php tests
       floor-lint: true
