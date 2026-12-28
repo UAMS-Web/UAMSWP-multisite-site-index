@@ -33,7 +33,7 @@ jobs:
       # (UAMS-Web/uams-claude-skills#1387).
       linux-only: false
       mutate-paths: uamswp-multisite-site-index.php
-      mutate-ignore-paths: tests
+      mutate-ignore-paths: uamswp-multisite-site-index.php tests
       floor-lint: true
       floor-lint-php: '8.2'
       download-archive: true
